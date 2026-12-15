@@ -1,46 +1,53 @@
 # Twin Tales — Spot the Difference
 
-[![make.fun](https://img.shields.io/badge/make.fun-best--spot--the--difference--game-ff8fab)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
+[![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/jackzhu2008/twin-tales-spot-difference-2/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/jackzhu2008/twin-tales-spot-difference-2/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
 
-Two pictures, almost twins. Spot every difference before time runs out!
+A spot-the-difference storybook in five chapters, built with an AI agent for
+[make.fun](https://make.fun). Two near-identical pictures sit side by side —
+the original and its twin — and a handful of sneaky changes hide between them.
+Click a difference on either picture to mark it on both.
 
-A complete, original browser game built with an AI agent for the make.fun bounty
-"Make the best spot-the-difference game". It plays offline in a desktop (or mobile)
-browser from a single file — no dependencies, no network requests, no external images:
-every scene is drawn procedurally on canvas.
+## Chapters
+
+1. 🎄 Christmas Town — 7 differences
+2. 🌅 Sunset Lake — 6 differences
+3. ☕ Cozy Café — 7 differences
+4. 🚀 Space Station — 5 differences
+5. 🍂 Autumn Park — 5 differences
+
+Every scene is drawn procedurally on a canvas — no image files, no network,
+one self-contained `game/index.html` that plays offline.
 
 ## How to play
 
-Open `game/index.html` in Chrome (or run `node serve.ts` and open http://localhost:8080).
-
-- **5 hand-drawn scenes**, difficulty rising: 🎄 Christmas Town (7 differences),
-  🌅 Sunset Lake (6), ☕ Cozy Café (7), 🚀 Space Station (5), 🍂 Autumn Park (5).
-- Tap **either** picture — a found difference gets circled on **both** panels with a
-  particle burst and a floating score popup.
-- **Combo scoring**: consecutive finds are worth more (100, 125, 150, …).
-- **Wrong taps cost 5 seconds** and reset your combo. The clock is always ticking.
-- **3 hints** for the whole run: a pulsing dashed ring shows one remaining difference.
-- Each scene ends with a **star rating** (speed matters) and a time bonus; the final
-  screen is a leaderboard-style score table with your best score saved locally.
-- Synthesized WebAudio sound effects (found / wrong / hint / win / countdown ticks),
-  screen shake on mistakes, fully playable with mouse or touch.
-
-## Screenshots
+- **Mouse / touch**: click a difference on either picture.
+- **Combos**: consecutive finds score 100, 125, 150… points.
+- **Wrong clicks** cost 5 seconds and break your combo.
+- **Hints**: 3 per chapter (button or `H`), −30 points each.
+- **Timer**: each chapter counts down; leftover time becomes bonus points.
+- **Stars**: finish fast with few mistakes for a 3-star chapter.
+- `P` pauses. Your best score is kept in `localStorage`.
 
 ![Christmas Town](screenshots/1-christmas-town.jpg)
 ![Sunset Lake](screenshots/2-sunset-lake.jpg)
 ![Space Station](screenshots/3-space-station.jpg)
 
-## Tech
+## Run it
 
-- Single-file `game/index.html` (~33 KB): canvas 2D procedural art (seeded randomness
-  so both twins match pixel-for-pixel except the planted differences), WebAudio SFX,
-  `localStorage` best score. No libraries, no assets, works offline.
-- `main.ts` is the make.fun hand-in (Node 22+, standard library only): it copies
-  `game/` and `screenshots/` to the output directory and writes `dossier.json`
-  with the vendored library in `vendor/`.
-- `serve.ts` is a tiny static server for local play.
+Open `game/index.html` in a browser, or serve the folder:
+
+```sh
+node serve.ts   # http://localhost:8080
+```
+
+Hand-in (copies `game/` + `screenshots/` to `/output` and writes the dossier):
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see [LICENSE](LICENSE).

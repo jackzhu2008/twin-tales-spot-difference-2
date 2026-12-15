@@ -1,6 +1,4 @@
-// Spot the Difference hand-in (Node 22, standard library only): a five-scene
-// spot-the-difference game — five hand-drawn scenes, combo scoring, hints and stars.
-// A working best-game-01 entry: the game is this directory's
+// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
